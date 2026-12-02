@@ -48,5 +48,8 @@ public class CabbageCart : MonoBehaviour
 
         Debug.Log("Destroying " + target.name);
         Destroy(target);
+
+        if (GameManager.Instance != null)
+            GameManager.Instance.RegisterDelivery();
     }
 }

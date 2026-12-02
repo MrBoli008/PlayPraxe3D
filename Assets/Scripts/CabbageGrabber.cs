@@ -4,26 +4,55 @@ using UnityEngine;
 public class CabbageGrabber : MonoBehaviour
 {
     public Transform holdPoint;
-    public Transform aimDirection;   // optional: drag your camera here
-    public Animator animator;        // optional: leave empty if you have no animations
+    public Transform aimDirection;
+    public Animator animator;
     public string cabbageTag = "Cabbage";
     public float grabRange = 2.5f;
 
     [Header("Throw")]
     public float throwForce = 10f;
-    public float upwardAmount = 0.3f;   // 0 = flat, 1 = steep arc
-    public Vector3 directionOffset;     // fine-tune the aim, in degrees
-    public float ignorePlayerTime = 0.5f; // seconds the cabbage ignores the player after a throw
+    public float upwardAmount = 0.3f;
+    public Vector3 directionOffset;
+    public float ignorePlayerTime = 0.5f;
+
+    [Header("Keys")]
+    public KeyCode grabKey = KeyCode.G;
+    public KeyCode throwKey = KeyCode.T;
+
+    public bool IsHolding => held != null;
 
     private Rigidbody held;
-    private Collider heldCollider;
+    private Collider[] heldColliders;
+    private PlayerHealth health;
+    private PlayerController controller;
+
+    void Start()
+    {
+        health = GetComponent<PlayerHealth>();
+        controller = GetComponent<PlayerController>();
+        if (holdPoint == null) holdPoint = transform;
+    }
 
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.G) && held == null)
+        if (held == null) heldColliders = null;
+
+        if (health != null && health.IsDead) return;
+        if (controller != null && !controller.ControlEnabled) return;
+
+        if (Input.GetKeyDown(grabKey) && held == null)
             TryGrab();
-        else if (Input.GetKeyDown(KeyCode.T) && held != null)
+        else if (Input.GetKeyDown(throwKey) && held != null)
             Throw();
+    }
+
+    bool IsGrabbable(Collider c)
+    {
+        if (c.attachedRigidbody == null) return false;
+        if (c.transform.IsChildOf(transform)) return false;
+        return c.CompareTag(cabbageTag)
+            || c.attachedRigidbody.CompareTag(cabbageTag)
+            || c.attachedRigidbody.GetComponent<Throwable>() != null;
     }
 
     void TryGrab()
@@ -34,41 +63,59 @@ public class CabbageGrabber : MonoBehaviour
 
         foreach (Collider c in hits)
         {
-            if (!c.CompareTag(cabbageTag)) continue;
+            if (!IsGrabbable(c)) continue;
             float d = Vector3.Distance(transform.position, c.transform.position);
             if (d < best) { best = d; closest = c; }
         }
 
         if (closest == null) return;
 
-        Rigidbody rb = closest.attachedRigidbody;
-        if (rb == null) return;
+        held = closest.attachedRigidbody;
+        heldColliders = held.GetComponentsInChildren<Collider>();
 
-        held = rb;
-        heldCollider = closest;
+        Throwable throwable = held.GetComponent<Throwable>();
+        if (throwable != null) throwable.Disarm();
 
         held.isKinematic = true;
-        heldCollider.enabled = false;
+        foreach (Collider c in heldColliders) c.enabled = false;
         held.transform.SetParent(holdPoint);
         held.transform.localPosition = Vector3.zero;
         held.transform.localRotation = Quaternion.identity;
 
-        if (animator != null) animator.SetTrigger("Grab");
+        AnimatorSafe.Trigger(animator, "Grab");
+    }
+
+    Rigidbody Release()
+    {
+        Rigidbody released = held;
+        Collider[] releasedColliders = heldColliders;
+        held = null;
+        heldColliders = null;
+
+        if (released == null) return null;
+
+        released.transform.SetParent(null);
+        released.isKinematic = false;
+
+        if (releasedColliders != null)
+        {
+            Collider[] playerColliders = GetComponentsInChildren<Collider>();
+            foreach (Collider c in releasedColliders)
+            {
+                if (c == null) continue;
+                c.enabled = true;
+                SetIgnore(c, playerColliders, true);
+            }
+            StartCoroutine(RestoreCollision(releasedColliders, playerColliders));
+        }
+
+        return released;
     }
 
     void Throw()
     {
-        Rigidbody thrown = held;
-        Collider thrownCollider = heldCollider;
-
-        thrown.transform.SetParent(null);
-        thrownCollider.enabled = true;
-        thrown.isKinematic = false;
-
-        // Ignore every collider on the player so the cabbage doesn't hit it
-        Collider[] playerColliders = GetComponentsInChildren<Collider>();
-        SetIgnore(thrownCollider, playerColliders, true);
-        StartCoroutine(RestoreCollision(thrownCollider, playerColliders));
+        Rigidbody thrown = Release();
+        if (thrown == null) return;
 
         Transform aim = aimDirection != null ? aimDirection : transform;
         Vector3 dir = Quaternion.Euler(directionOffset) * aim.forward;
@@ -76,25 +123,53 @@ public class CabbageGrabber : MonoBehaviour
 
         thrown.AddForce(dir * throwForce, ForceMode.Impulse);
 
-        if (animator != null) animator.SetTrigger("Throw");
+        Throwable throwable = thrown.GetComponent<Throwable>();
+        if (throwable == null) throwable = thrown.gameObject.AddComponent<Throwable>();
+        throwable.Launch(gameObject);
 
-        held = null;
-        heldCollider = null;
+        AnimatorSafe.Trigger(animator, "Throw");
     }
 
-    IEnumerator RestoreCollision(Collider cabbage, Collider[] playerColliders)
+    public void Drop()
+    {
+        Release();
+    }
+
+    IEnumerator RestoreCollision(Collider[] itemColliders, Collider[] playerColliders)
     {
         yield return new WaitForSeconds(ignorePlayerTime);
-        if (cabbage != null)
-            SetIgnore(cabbage, playerColliders, false);
+
+        while (Overlaps(itemColliders, playerColliders))
+            yield return null;
+
+        foreach (Collider c in itemColliders)
+        {
+            if (c != null && c.enabled && c.gameObject.activeInHierarchy)
+                SetIgnore(c, playerColliders, false);
+        }
     }
 
-    void SetIgnore(Collider cabbage, Collider[] others, bool ignore)
+    static bool Overlaps(Collider[] itemColliders, Collider[] playerColliders)
+    {
+        foreach (Collider a in itemColliders)
+        {
+            if (a == null || !a.enabled || !a.gameObject.activeInHierarchy) continue;
+
+            foreach (Collider b in playerColliders)
+            {
+                if (b == null || b == a || !b.enabled || !b.gameObject.activeInHierarchy) continue;
+                if (a.bounds.Intersects(b.bounds)) return true;
+            }
+        }
+        return false;
+    }
+
+    void SetIgnore(Collider item, Collider[] others, bool ignore)
     {
         foreach (Collider c in others)
         {
-            if (c != null && c != cabbage)
-                Physics.IgnoreCollision(cabbage, c, ignore);
+            if (c != null && c != item && c.enabled && c.gameObject.activeInHierarchy)
+                Physics.IgnoreCollision(item, c, ignore);
         }
     }
 
