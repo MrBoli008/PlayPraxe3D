@@ -865,7 +865,7 @@ Transform:
   m_GameObject: {fileID: 188052210}
   serializedVersion: 2
   m_LocalRotation: {x: 0.055300374, y: -0.000000013346613, z: 7.392038e-10, w: 0.9984698}
-  m_LocalPosition: {x: 0, y: 2, z: -4}
+  m_LocalPosition: {x: 0.0015878677, y: 2.001759, z: -4.005311}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1012,7 +1012,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &206508851
 Transform:
   m_ObjectHideFlags: 0
@@ -1479,7 +1479,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &340972173
 Transform:
   m_ObjectHideFlags: 0
@@ -1971,11 +1971,6 @@ Transform:
   - {fileID: 1972761153}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!4 &383203122 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 6166bdae4591507498e25b92d8642d87, type: 3}
-  m_PrefabInstance: {fileID: 1927369613}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &387255116
 GameObject:
   m_ObjectHideFlags: 0
@@ -3788,7 +3783,7 @@ CapsuleCollider:
   m_Radius: 0.65
   m_Height: 2
   m_Direction: 1
-  m_Center: {x: 0, y: 0.1, z: 0}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!4 &712415265
 Transform:
   m_ObjectHideFlags: 0
@@ -3802,7 +3797,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 383203122}
   - {fileID: 340972173}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -3825,15 +3819,17 @@ MonoBehaviour:
   - {fileID: 401238273}
   sightRange: 10
   sightAngle: 60
+<<<<<<< HEAD
   hearRange: 3
 <<<<<<< HEAD
   avoidDistance: 1.5
   avoidRadius: 0.5
 =======
 >>>>>>> 669b04ded673151e17f49e6b347b3a242d934c5a
+=======
+>>>>>>> parent of 1c1b341 (Presented version with GrabThrow working, enemy chase and health system working)
   forgetTime: 2
   hitCooldown: 1
-  trailStep: 0.5
 --- !u!1001 &719108695
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5497,72 +5493,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4945563664222880364, guid: 04054a3651be51d4193414f850cf6bde, type: 3}
   m_PrefabInstance: {fileID: 1094491994}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &1094963827
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 1729151749}
-    m_Modifications:
-    - target: {fileID: -8679921383154817045, guid: ece1960b06d14f749988734222361113, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: ece1960b06d14f749988734222361113, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.083
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: ece1960b06d14f749988734222361113, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: ece1960b06d14f749988734222361113, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: ece1960b06d14f749988734222361113, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: ece1960b06d14f749988734222361113, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: ece1960b06d14f749988734222361113, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: ece1960b06d14f749988734222361113, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: ece1960b06d14f749988734222361113, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: ece1960b06d14f749988734222361113, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: ece1960b06d14f749988734222361113, type: 3}
-      propertyPath: m_Name
-      value: Skinning Test (caloiro)
-      objectReference: {fileID: 0}
-    - target: {fileID: 5866666021909216657, guid: ece1960b06d14f749988734222361113, type: 3}
-      propertyPath: m_Controller
-      value: 
-      objectReference: {fileID: 9100000, guid: fde835d20b2f0504ea3533dc7a8ff09d, type: 2}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: ece1960b06d14f749988734222361113, type: 3}
---- !u!4 &1094963828 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: ece1960b06d14f749988734222361113, type: 3}
-  m_PrefabInstance: {fileID: 1094963827}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1120919687
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5625,71 +5555,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4945563664222880364, guid: 04054a3651be51d4193414f850cf6bde, type: 3}
   m_PrefabInstance: {fileID: 1120919687}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &1132990298
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: -8679921383154817045, guid: ecaca15ebfc21634393e0363ca38a169, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -18.12
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: ecaca15ebfc21634393e0363ca38a169, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.099999845
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: ecaca15ebfc21634393e0363ca38a169, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 5.74
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: ecaca15ebfc21634393e0363ca38a169, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.8413222
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: ecaca15ebfc21634393e0363ca38a169, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: ecaca15ebfc21634393e0363ca38a169, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0.5405341
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: ecaca15ebfc21634393e0363ca38a169, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: ecaca15ebfc21634393e0363ca38a169, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: ecaca15ebfc21634393e0363ca38a169, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 65.44
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: ecaca15ebfc21634393e0363ca38a169, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: ecaca15ebfc21634393e0363ca38a169, type: 3}
-      propertyPath: m_Name
-      value: Skinning Test veterano2
-      objectReference: {fileID: 0}
-    - target: {fileID: 5866666021909216657, guid: ecaca15ebfc21634393e0363ca38a169, type: 3}
-      propertyPath: m_Controller
-      value: 
-      objectReference: {fileID: 9100000, guid: a1a341e0f96b2f642ad2a05cb2188627, type: 2}
-    - target: {fileID: 5866666021909216657, guid: ecaca15ebfc21634393e0363ca38a169, type: 3}
-      propertyPath: m_WarningMessage
-      value: "\nBinding warning: Some generic clip(s) animate transforms that are already bound by a Humanoid avatar. These transforms can only be changed by Humanoid clips.\n\tTransform 'Manager_Rig'\n\tTransform 'Chest'\n\tTransform 'RightUpperLeg'\n\tTransform 'LeftLowerLeg'\n\tTransform 'Neck'\n\tTransform 'RightFoot'\n\tTransform 'RightLowerArm'\n\tTransform 'LeftLowerArm'\n\tTransform 'LeftUpperLeg'\n\tTransform 'UpperChest'\n\tand more ...\n\tFrom animation clip 'mixamo.com'\n\tFrom animation clip 'mixamo.com'"
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: ecaca15ebfc21634393e0363ca38a169, type: 3}
 --- !u!1001 &1269443939
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8127,11 +7992,14 @@ GameObject:
   - component: {fileID: 1729151752}
   - component: {fileID: 1729151754}
   - component: {fileID: 1729151755}
+<<<<<<< HEAD
   - component: {fileID: 1729151756}
 <<<<<<< HEAD
   - component: {fileID: 1729151757}
 =======
 >>>>>>> 669b04ded673151e17f49e6b347b3a242d934c5a
+=======
+>>>>>>> parent of 1c1b341 (Presented version with GrabThrow working, enemy chase and health system working)
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -8147,7 +8015,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1729151748}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0.0017693506, y: 0.00010816046, z: -0.0004930745, w: 0.99999833}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -8156,9 +8024,8 @@ Transform:
   - {fileID: 707793785}
   - {fileID: 430725362}
   - {fileID: 971021807}
-  - {fileID: 1094963828}
   m_Father: {fileID: 1998170038}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: -0.203, y: 0.012, z: -0.057}
 --- !u!114 &1729151750
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8217,6 +8084,7 @@ MonoBehaviour:
     m_ActionId: 196a3ec4-2632-4fec-b97b-febea22a3faa
     m_ActionName: 'Player/Jump[/Keyboard/space]'
   - m_PersistentCalls:
+<<<<<<< HEAD
       m_Calls:
       - m_Target: {fileID: 1729151755}
         m_TargetAssemblyTypeName: GrabAndThrowScript, Assembly-CSharp
@@ -8234,6 +8102,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+=======
+      m_Calls: []
+>>>>>>> parent of 1c1b341 (Presented version with GrabThrow working, enemy chase and health system working)
     m_ActionId: fd5d94ba-d8d9-469c-af0e-5f1bc0bcc47a
     m_ActionName: 'Player/Interaction[/Keyboard/e]'
   - m_PersistentCalls:
@@ -8277,9 +8148,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.53
-  m_Height: 2.38
+  m_Height: 1.56
   m_Direction: 1
-  m_Center: {x: 0, y: 1.29, z: 0}
+  m_Center: {x: 0, y: 1, z: 0}
 --- !u!54 &1729151753
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -8320,7 +8191,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   cameraTransform: {fileID: 188052215}
-  faceMoveDirection: 1
+  faceMoveDirection: 0
   moveSpeed: 5
   jumpForce: 5
 --- !u!114 &1729151755
@@ -8337,6 +8208,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GrabAndThrowScript
   holdPoint: {fileID: 971021807}
   throwForce: 8
+<<<<<<< HEAD
   throwUp: 0.3
   grabRange: 1.5
 --- !u!114 &1729151756
@@ -8368,6 +8240,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthBarSystem
   maxHealth: 3
+=======
+>>>>>>> parent of 1c1b341 (Presented version with GrabThrow working, enemy chase and health system working)
 --- !u!1001 &1786757175
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8779,71 +8653,6 @@ Transform:
   - {fileID: 467474797}
   m_Father: {fileID: 369961809}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &1927369613
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 712415265}
-    m_Modifications:
-    - target: {fileID: -8679921383154817045, guid: 6166bdae4591507498e25b92d8642d87, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 6166bdae4591507498e25b92d8642d87, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -0.9
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 6166bdae4591507498e25b92d8642d87, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 6166bdae4591507498e25b92d8642d87, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 6166bdae4591507498e25b92d8642d87, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 6166bdae4591507498e25b92d8642d87, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 6166bdae4591507498e25b92d8642d87, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 6166bdae4591507498e25b92d8642d87, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 6166bdae4591507498e25b92d8642d87, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 6166bdae4591507498e25b92d8642d87, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: 6166bdae4591507498e25b92d8642d87, type: 3}
-      propertyPath: m_Name
-      value: Skinning Test (veterano1)
-      objectReference: {fileID: 0}
-    - target: {fileID: 5866666021909216657, guid: 6166bdae4591507498e25b92d8642d87, type: 3}
-      propertyPath: m_Controller
-      value: 
-      objectReference: {fileID: 9100000, guid: 8e9977dcf160a7147b0df318a35ac5d1, type: 2}
-    - target: {fileID: 5866666021909216657, guid: 6166bdae4591507498e25b92d8642d87, type: 3}
-      propertyPath: m_WarningMessage
-      value: "\nBinding warning: Some generic clip(s) animate transforms that are already bound by a Humanoid avatar. These transforms can only be changed by Humanoid clips.\n\tTransform 'Manager_Rig'\n\tTransform 'Chest'\n\tTransform 'RightUpperLeg'\n\tTransform 'LeftLowerLeg'\n\tTransform 'Neck'\n\tTransform 'RightFoot'\n\tTransform 'RightLowerArm'\n\tTransform 'LeftLowerArm'\n\tTransform 'LeftUpperLeg'\n\tTransform 'UpperChest'\n\tand more ...\n\tFrom animation clip 'mixamo.com'\n\tFrom animation clip 'mixamo.com'\n\tFrom animation clip 'mixamo.com'"
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 6166bdae4591507498e25b92d8642d87, type: 3}
 --- !u!1001 &1940828237
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9430,7 +9239,7 @@ Transform:
   m_GameObject: {fileID: 2072765362}
   serializedVersion: 2
   m_LocalRotation: {x: 0.055300374, y: -0.000000013346613, z: 7.392039e-10, w: 0.99846977}
-  m_LocalPosition: {x: 0, y: 2, z: -7}
+  m_LocalPosition: {x: 0.0015876796, y: 2.001759, z: -7.005311}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -9808,4 +9617,3 @@ SceneRoots:
   - {fileID: 2047490830}
   - {fileID: 712415265}
   - {fileID: 2119575833}
-  - {fileID: 1132990298}

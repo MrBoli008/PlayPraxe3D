@@ -5,8 +5,6 @@ public class GrabAndThrowScript : MonoBehaviour
 {
     [SerializeField] private Transform holdPoint;
     [SerializeField] private float throwForce = 8f;
-    [SerializeField] private float throwUp = 0.3f;
-    [SerializeField] private float grabRange = 1.5f;
 
     private GameObject nearbyObject;
     private GameObject heldObject;
@@ -28,9 +26,6 @@ public class GrabAndThrowScript : MonoBehaviour
 
     void PickUp()
     {
-        if (nearbyObject == null)
-            nearbyObject = FindNearestBall();
-
         if (nearbyObject == null)
             return;
 
@@ -71,34 +66,12 @@ public class GrabAndThrowScript : MonoBehaviour
         {
             rb.isKinematic = false;
             rb.AddForce(
-                (transform.forward + Vector3.up * throwUp).normalized * throwForce,
+                transform.forward * throwForce,
                 ForceMode.Impulse
             );
         }
 
         heldObject = null;
-    }
-
-    GameObject FindNearestBall()
-    {
-        Collider[] hits = Physics.OverlapSphere(transform.position + Vector3.up, grabRange);
-        GameObject nearest = null;
-        float best = float.MaxValue;
-
-        foreach (Collider hit in hits)
-        {
-            if (!hit.CompareTag("Ball"))
-                continue;
-
-            float distance = Vector3.Distance(transform.position, hit.transform.position);
-            if (distance < best)
-            {
-                best = distance;
-                nearest = hit.gameObject;
-            }
-        }
-
-        return nearest;
     }
 
     void OnTriggerEnter(Collider other)
