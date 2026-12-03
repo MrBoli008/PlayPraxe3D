@@ -12,6 +12,7 @@ public class EnemyLogic : MonoBehaviour
     private bool isFollowing = false;
     private float lastSeenTime = 0f;
     private Vector3 lastKnownPosition;
+    [SerializeField] private float attackRange = 1.2f;
     [SerializeField] private float hitCooldown = 1f;
     private float lastHitTime = 0f;
     private int direction = 1;
@@ -40,7 +41,10 @@ public class EnemyLogic : MonoBehaviour
         }
 
         if (isFollowing)
+        {
             MoveTo(lastKnownPosition);
+            TryAttack();
+        }
         else
             Patrol();
     }
@@ -49,22 +53,39 @@ public class EnemyLogic : MonoBehaviour
     {
         if (target == null) return false;
 
-        Vector3 dirToPlayer = target.position - transform.position;
+        Vector3 origin = transform.position + Vector3.up;
+        Vector3 dirToPlayer = (target.position + Vector3.up) - origin;
 
-        float distance = dirToPlayer.magnitude;
-        if (distance > sightRange) return false;
+        if (dirToPlayer.magnitude > sightRange) return false;
 
-        float angle = Vector3.Angle(transform.forward, dirToPlayer);
-        Debug.Log("ANGLE TO PLAYER: " + angle);
-
+        Vector3 flatDir = new Vector3(dirToPlayer.x, 0, dirToPlayer.z);
+        float angle = Vector3.Angle(transform.forward, flatDir);
         if (angle > sightAngle / 2f) return false;
 
-        if (Physics.Raycast(transform.position, dirToPlayer.normalized, out RaycastHit hit, sightRange))
+        if (Physics.Raycast(origin, dirToPlayer.normalized, out RaycastHit hit,
+            sightRange, ~0, QueryTriggerInteraction.Ignore))
         {
-            return hit.transform == target;
+            return hit.transform == target || hit.transform.IsChildOf(target);
         }
-        Debug.Log("Raycast hit nothing");
         return false;
+    }
+
+    void TryAttack()
+    {
+        if (Time.time - lastHitTime < hitCooldown) return;
+
+        Vector3 diff = target.position - transform.position;
+        diff.y = 0;
+
+        if (diff.magnitude <= attackRange)
+        {
+            HealthSystem health = target.GetComponent<HealthSystem>();
+            if (health != null)
+            {
+                health.TakeDamage();
+                lastHitTime = Time.time;
+            }
+        }
     }
 
     void Patrol()
@@ -76,7 +97,7 @@ public class EnemyLogic : MonoBehaviour
 
         MoveTo(targetPos);
 
-        if (Vector3.Distance(rb.position, targetPos) < 0.1f)
+        if (Vector3.Distance(rb.position, targetPos) < 0.2f)
         {
             currentPoint += direction;
 
@@ -95,36 +116,18 @@ public class EnemyLogic : MonoBehaviour
 
     void MoveTo(Vector3 destination)
     {
-        destination.y = rb.position.y;
-
-        Vector3 dir = (destination - rb.position);
+        Vector3 dir = destination - rb.position;
         dir.y = 0;
-        Vector3 velocity = dir.normalized * speed;
-        rb.linearVelocity = velocity;
-
-        if (dir.sqrMagnitude > 0.001f)
-        {
-            Quaternion targetRot = Quaternion.LookRotation(dir);
-            rb.MoveRotation(Quaternion.Euler(0, targetRot.eulerAngles.y, 0));
-        }
 
         if (dir.magnitude < 0.1f)
-            rb.linearVelocity = Vector3.zero;
-    }
-
-    void OnTriggerStay(Collider other)
-    {
-        if (!other.CompareTag("Player")) return;
-
-        if (Time.time - lastHitTime < hitCooldown) return;
-
-        HealthBarSystem health = other.GetComponent<HealthBarSystem>();
-
-        if (health != null)
         {
-            health.TakeDamage();
-            lastHitTime = Time.time;
+            rb.linearVelocity = new Vector3(0, rb.linearVelocity.y, 0);
+            return;
         }
+
+        Vector3 velocity = dir.normalized * speed;
+        rb.linearVelocity = new Vector3(velocity.x, rb.linearVelocity.y, velocity.z);
+        rb.MoveRotation(Quaternion.LookRotation(dir));
     }
 
     void ReturnToPatrol()

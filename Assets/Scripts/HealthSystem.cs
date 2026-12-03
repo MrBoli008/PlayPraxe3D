@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class HealthSystem : MonoBehaviour
 {
@@ -31,10 +32,10 @@ public class HealthSystem : MonoBehaviour
 
         Debug.Log("Health: " + currentHealth);
 
-        if (currentHealth == 0)
+        if (currentHealth <= 0)
         {
+            SceneManager.LoadScene("Lose");
             Debug.Log("Player has no health left!");
         }
-
     }
 }

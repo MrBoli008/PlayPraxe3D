@@ -1,46 +1,56 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
 using UnityEngine.SceneManagement;
 
+[RequireComponent(typeof(UIDocument))]
 public class UIController : MonoBehaviour
 {
-    private Button startButton, creditsButton, quitButton;
+    [SerializeField] private string gameScene = "Game";
+    [SerializeField] private string creditsScene = "Credits";
 
-    void Start()
+    private readonly List<(Button button, Action callback)> bindings = new();
+
+    void OnEnable()
     {
         var root = GetComponent<UIDocument>().rootVisualElement;
 
-        startButton = root.Q<Button>("start-button");
-        creditsButton = root.Q<Button>("credits-button");
-        quitButton = root.Q<Button>("quit-button");
-
-        startButton.clicked += StartButtonPressed;
-        creditsButton.clicked += CreditsButtonPressed;
-        quitButton.clicked += QuitButtonPressed;
+        Bind(root, "start-button", () => LoadScene(gameScene));
+        Bind(root, "retry-button", () => LoadScene(gameScene));
+        Bind(root, "credits-button", () => LoadScene(creditsScene));
+        Bind(root, "quit-button", QuitGame);
     }
 
-    void StartButtonPressed()
+    void OnDisable()
     {
-        SceneManager.LoadScene("Game");
-        Debug.Log("Start game pressed!");
+        foreach (var (button, callback) in bindings)
+            button.clicked -= callback;
+
+        bindings.Clear();
     }
 
-    void CreditsButtonPressed()
+    private void Bind(VisualElement root, string buttonName, Action callback)
     {
-        //Debug.Log(SceneUtility.GetBuildIndexByScenePath("Assets/Scenes/Credits.unity"));
-        SceneManager.LoadScene("Credits");
-        Debug.Log("Credits pressed!");
+        var button = root.Q<Button>(buttonName);
+        if (button == null) return;
+
+        button.clicked += callback;
+        bindings.Add((button, callback));
     }
 
-    void QuitButtonPressed()
+    private void LoadScene(string sceneName)
     {
-        Debug.Log("Quit game pressed!");
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(sceneName);
+    }
 
+    private void QuitGame()
+    {
 #if UNITY_EDITOR
         UnityEditor.EditorApplication.isPlaying = false;
 #else
-            Application.Quit();
+        Application.Quit();
 #endif
     }
-
 }
