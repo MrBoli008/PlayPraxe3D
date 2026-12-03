@@ -3819,6 +3819,7 @@ MonoBehaviour:
   - {fileID: 401238273}
   sightRange: 10
   sightAngle: 60
+  hearRange: 3
   forgetTime: 2
   hitCooldown: 1
 --- !u!1001 &719108695
@@ -7983,6 +7984,7 @@ GameObject:
   - component: {fileID: 1729151752}
   - component: {fileID: 1729151754}
   - component: {fileID: 1729151755}
+  - component: {fileID: 1729151756}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -8067,7 +8069,19 @@ MonoBehaviour:
     m_ActionId: 196a3ec4-2632-4fec-b97b-febea22a3faa
     m_ActionName: 'Player/Jump[/Keyboard/space]'
   - m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1729151755}
+        m_TargetAssemblyTypeName: GrabAndThrowScript, Assembly-CSharp
+        m_MethodName: Interact
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
     m_ActionId: fd5d94ba-d8d9-469c-af0e-5f1bc0bcc47a
     m_ActionName: 'Player/Interaction[/Keyboard/e]'
   - m_PersistentCalls:
@@ -8154,7 +8168,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   cameraTransform: {fileID: 188052215}
-  faceMoveDirection: 0
+  faceMoveDirection: 1
   moveSpeed: 5
   jumpForce: 5
 --- !u!114 &1729151755
@@ -8171,6 +8185,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GrabAndThrowScript
   holdPoint: {fileID: 971021807}
   throwForce: 8
+  throwUp: 0.3
+  grabRange: 1.5
+--- !u!114 &1729151756
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1729151748}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8e29e7ed3b931749affd6a8ccb23f7d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HealthBarSystem
+  maxHealth: 3
 --- !u!1001 &1786757175
 PrefabInstance:
   m_ObjectHideFlags: 0
