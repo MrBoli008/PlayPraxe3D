@@ -6,6 +6,7 @@ TagManager:
   tags:
   - cabbage
   - Cabbage
+  - Ball
   layers:
   - Default
   - TransparentFX

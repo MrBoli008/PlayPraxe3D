@@ -1,0 +1,25 @@
+:root {
+}
+
+.label-style {
+    font-size: 73px;
+    -unity-text-align: upper-left;
+    color: rgb(255, 0, 0);
+    -unity-font-style: bold;
+}
+
+.Button {
+    width: 637px;
+    height: 159px;
+    font-size: 122px;
+    -unity-font-style: bold;
+    background-color: rgb(255, 255, 255);
+}
+
+.Button:hover {
+    width: 637px;
+    height: 159px;
+    font-size: 122px;
+    -unity-font-style: bold;
+    background-color: rgba(170, 191, 137, 0.75);
+}
