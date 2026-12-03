@@ -214,7 +214,7 @@ public class EnemyLogic : MonoBehaviour
 
         if (Time.time - lastHitTime < hitCooldown) return;
 
-        HealthBarSystem health = other.GetComponentInParent<HealthBarSystem>();
+        HealthSystem health = other.GetComponentInParent<HealthSystem>();
 
         if (health != null)
         {
@@ -243,4 +243,3 @@ public class EnemyLogic : MonoBehaviour
         currentPoint = nearestIndex;
     }
 }
-
