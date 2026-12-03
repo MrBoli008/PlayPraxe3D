@@ -147,7 +147,3 @@ public class EnemyLogic : MonoBehaviour
         currentPoint = nearestIndex;
     }
 }
-<<<<<<< HEAD
-=======
-
->>>>>>> parent of 1c1b341 (Presented version with GrabThrow working, enemy chase and health system working)
