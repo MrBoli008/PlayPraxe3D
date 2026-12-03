@@ -3826,8 +3826,11 @@ MonoBehaviour:
   sightRange: 10
   sightAngle: 60
   hearRange: 3
+<<<<<<< HEAD
   avoidDistance: 1.5
   avoidRadius: 0.5
+=======
+>>>>>>> 669b04ded673151e17f49e6b347b3a242d934c5a
   forgetTime: 2
   hitCooldown: 1
   trailStep: 0.5
@@ -8125,7 +8128,10 @@ GameObject:
   - component: {fileID: 1729151754}
   - component: {fileID: 1729151755}
   - component: {fileID: 1729151756}
+<<<<<<< HEAD
   - component: {fileID: 1729151757}
+=======
+>>>>>>> 669b04ded673151e17f49e6b347b3a242d934c5a
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -8218,7 +8224,11 @@ MonoBehaviour:
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
+<<<<<<< HEAD
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+=======
+          m_ObjectArgumentAssemblyTypeName: 
+>>>>>>> 669b04ded673151e17f49e6b347b3a242d934c5a
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -8338,6 +8348,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1729151748}
   m_Enabled: 1
   m_EditorHideFlags: 0
+<<<<<<< HEAD
   m_Script: {fileID: 11500000, guid: 57c91b012c88294469d0f93e291ebd9c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthSystem
@@ -8351,6 +8362,8 @@ MonoBehaviour:
   m_GameObject: {fileID: 1729151748}
   m_Enabled: 0
   m_EditorHideFlags: 0
+=======
+>>>>>>> 669b04ded673151e17f49e6b347b3a242d934c5a
   m_Script: {fileID: 11500000, guid: a8e29e7ed3b931749affd6a8ccb23f7d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthBarSystem
